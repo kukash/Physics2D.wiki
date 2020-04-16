@@ -32,15 +32,14 @@ https://mathworld.wolfram.com/ConvexPolygon.html
 ![](https://github.com/kukash/Physics2D/blob/master/Images/satsquare.PNG)
 
 In the Image above you can see visualized how two cubes can or cannot be separated by an axis.
-To check whether or not a separating axis exists we project the two polygons on all the polygons axes normals. In the Image below we see the visualisation for the projection of one of the axes.
+To check whether or not a separating axis exists we project the two polygons on all the polygons axes normals and check if the projected polygons overlap. In the Image below you can see the visualisation of the projection for  one of the axes.
 
 ![](https://github.com/kukash/Physics2D/blob/master/Images/projection%201%2B2.png)
 
-The algorithm needs to check multiple axes to determine that the shapes overlap, however if one of the projections does not overlap, we found a separating axis and the calculation can be stopped.
+The algorithm needs to check multiple axes to determine that the shapes overlap, however if one of the projections does not overlap, a separating axis is found and the calculation can be stop and continue with the next operation.
 
 
 To determine which axes we need to project the polygons onto we can just take the normals for each of the Polygons axes.
-( normal of(Vector2(x,y) ) = Vector2(-y,x))
 
 We need to project the polygons on each axis:
 
@@ -71,7 +70,7 @@ private CollisionInfo SATIntersection(Collider a, Collider b)
         return info;   
 }
 ```
-This "pseudo" code is basically the core of what you need to determine collision between two colliders.
+This "pseudo" code is the core of what you need to do to determine whether or not two polygons collide.
 
 
 # Performance
@@ -91,7 +90,7 @@ The most basic / brute force approach to iterate over all objects that are to be
 
 The amount of checks we have to do for this approach is O(n(n-1)/2).
 
-On my machine With 180  colliders I dropped below 60 frames per second. 
+On my machine with 180 colliders I dropped below 60 average frames per second and reached the brute forces limits at 190 colliders with 27 average fps 
 
 ![](https://github.com/kukash/Physics2D/blob/master/Images/broteforce.PNG)
 
@@ -114,10 +113,10 @@ With this improvement with the same amount of colliders (190) which made the bru
 
 ![](https://github.com/kukash/Physics2D/blob/master/Images/cell%20without.PNG)
 
-This improved version can handle up to 340 colliders on an 1500 unit area.
+This improved version can handle up to 340 colliders on the 1500(50x30) unit area.
 
 ## Grid Size 
-For my last test I increased the area size to 50 by 50 units, set the cube amount of colliders to 350 and adjusted the grid size.
+For my last test I increased the grid area size to 50 by 50 units, set  amount of colliders to 350 and measured the framerate based on the cell size.
 
 ![](https://github.com/kukash/Physics2D/blob/master/Images/areaAnalysis.PNG)
 
