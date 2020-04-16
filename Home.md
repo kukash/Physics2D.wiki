@@ -82,4 +82,51 @@ The most basic approach to iterate over all objects that should be tested for co
         }
 ```
 
-The performance for this approach is O( n(n-1)/2 )  = 0.5n^2 - 0.5n
+The amount of checks we have to do for this approach is O(n(n-1)/2).
+
+On my machine With 180 (static) colliders I dropped below 60 frames per second. 
+
+![](https://github.com/kukash/Physics2D/blob/master/Images/broteforce.PNG)
+
+The framerate for the first ~100 Colliders does not really vary, but as you can see in the graph if you the framerate drops verry quickly after reaching a certain amount of colliders.
+If we want to have a scene with alot of colliders we should concider improving this brute force approach.
+
+A solution to this is to introduce the broad phase of collision detection.
+The most simple broad phase is to seperate the colliders into a grid based on their position (polygons can be in multiple grid cells if they are positioned closely to a cell border).
+Instead of checking for intersection with all colliders for all other colliders we only need to calculate the intersection for all colliders with all other colliders within each grid cell.
+
+This can highly improve the collision detection performance if the grid cell size is tweaked appropriately.
+
+In my example I created a 50x30 Grid with a cellsize of 10x10.
+
+![](https://github.com/kukash/Physics2D/blob/master/Images/gridA.PNG)
+
+![](https://github.com/kukash/Physics2D/blob/master/Images/gridB.PNG)
+
+
+One downside to this approach is that you have to recalculate the grid position for all the non static colliders.
+The above graphs all only use static objects.
+
+
+Another problem can accure if you have alot of objects stacked in a tiny area. The performance of this approach is highly dependent on how many colliders end up in one grid cell, we want to keep the cells small enought that we do not have too many colliders in one cell and we want to keep the cells big enough that we won't end up having such small cells that every collider is so big that it is in multiple cells.
+
+
+To fix this we can use Trees. 
+
+
+## Further reads & resources
+https://mathworld.wolfram.com/ConvexPolygon.html
+
+https://matthew-brett.github.io/teaching/vector_projection.html
+
+https://hackmd.io/@US4ofdv7Sq2GRdxti381_A/ryFmIZrsl?type=view
+
+https://gamedevelopment.tutsplus.com/tutorials/collision-detection-using-the-separating-axis-theorem--gamedev-169
+
+http://www.dyn4j.org/2010/01/sat/
+
+http://buildnewgames.com/broad-phase-collision-detection/
+
+
+
+
