@@ -116,6 +116,7 @@ In my example I created a 50x30 Grid with a cellsize of 10x10.
 One downside to this approach is that you have to recalculate the grid position for all the non static colliders.
 The above graphs all only use static objects.
 
+![](https://github.com/kukash/Physics2D/blob/master/Images/areaAnalysis.PNG)
 
 Another problem can accure if you have alot of objects stacked in a tiny area. This can be observed by randomizing the position of the objects. Depending on the spread of your objects the performance can vary strongly since the performance of this approach is highly dependent on how many colliders end up in one grid cell.
 For the best performance we want to keep the cells small enought that we do not have too many colliders in one cell and we want to keep the cells big enough that we won't end up having such small cells that every collider is so big compared to them that alot of them end up in multiple cells.
