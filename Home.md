@@ -91,7 +91,7 @@ The most basic / brute force approach to iterate over all objects that are to be
 
 The amount of checks we have to do for this approach is O(n(n-1)/2).
 
-On my machine With 180 (static) colliders I dropped below 60 frames per second. 
+On my machine With 180  colliders I dropped below 60 frames per second. 
 
 ![](https://github.com/kukash/Physics2D/blob/master/Images/broteforce.PNG)
 
@@ -110,19 +110,21 @@ In my example I created a 50x30 Grid with a cellsize of 10x10.
 
 ![](https://github.com/kukash/Physics2D/blob/master/Images/gridA.PNG)
 
-![](https://github.com/kukash/Physics2D/blob/master/Images/gridB.PNG)
+With this improvement with the same amount of colliders (190) which made the brut force approach reach its limits there is still no significant loss in performance. 
 
+![](https://github.com/kukash/Physics2D/blob/master/Images/cell%20without.PNG)
 
-One downside to this approach is that you have to recalculate the grid position for all the non static colliders.
-The above graphs all only use static objects.
+This improved version can handle up to 340 colliders on an 1500 unit area.
+
+## Grid Size 
+For my last test I increased the area size to 50 by 50 units, set the cube amount of colliders to 350 and adjusted the grid size.
 
 ![](https://github.com/kukash/Physics2D/blob/master/Images/areaAnalysis.PNG)
 
-Another problem can accure if you have alot of objects stacked in a tiny area. This can be observed by randomizing the position of the objects. Depending on the spread of your objects the performance can vary strongly since the performance of this approach is highly dependent on how many colliders end up in one grid cell.
-For the best performance we want to keep the cells small enought that we do not have too many colliders in one cell and we want to keep the cells big enough that we won't end up having such small cells that every collider is so big compared to them that alot of them end up in multiple cells.
+As you can see in the graph above setting the grid size to 1 results in a big hit in performance. The colliders are too big for such a fine grid which results in alot of overlaps and a more complex computation for the individual grid position.
+The optimal cell size seems to be somewhere between 4 and 5.
 
 
-The next step would be to fix this with implementing a quad-tree, r-tree or kd-tree based broad phase.
 
 ## Further reads & resources
 https://mathworld.wolfram.com/ConvexPolygon.html
