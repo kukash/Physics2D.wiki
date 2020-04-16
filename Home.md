@@ -8,6 +8,7 @@ SAT Explained
 ###Usefull to know:
  ####Convex Shapes
 All line segments formed from points of a convex polygon are fully contained within the polygon.
+
 https://mathworld.wolfram.com/ConvexPolygon.html
 
 
